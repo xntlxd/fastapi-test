@@ -75,20 +75,22 @@ async def get_item(item_id: int):
     """
     Getting an item from a list by its ID
     """
-
+    # Validate that item_id is positive
     if item_id < 1:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Item ID must be greater than 1!",
         )
 
+    # Search for item in the list
     for item in items:
         if item["id"] == item_id:
             return AnswerSchema(data=item, message="Item found!")
-    else:
+    else:  # No item found after checking all items
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Item not found!"
         )
+
 
 
 if __name__ == "__main__":
